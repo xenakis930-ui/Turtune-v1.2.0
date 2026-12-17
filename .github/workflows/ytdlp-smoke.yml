@@ -1,0 +1,31 @@
+name: yt-dlp smoke
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  resolve-audio:
+    runs-on: windows-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: 'true'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar yt-dlp versionado
+        run: npm run ytdlp:verify
+
+      - name: Buscar y resolver un stream de audio
+        run: npm run selftest -- "lofi hip hop"

@@ -18,8 +18,8 @@ android {
         archivesBaseName = "Turtune"
     }
 
-    // Cargar credenciales de firma desde signing.properties (gitignored) si existe
-    def signingPropsFile = file('signing.properties')
+    // Cargar credenciales de firma desde android/signing.properties (gitignored) si existe
+    def signingPropsFile = rootProject.file('signing.properties')
     if (signingPropsFile.exists()) {
         def signingProps = new Properties()
         signingProps.load(new FileInputStream(signingPropsFile))

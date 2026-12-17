@@ -25,6 +25,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Verificar yt-dlp versionado
+        run: npm run ytdlp:verify
+
       - name: Tests del núcleo (sin red)
         run: npm test
 
@@ -33,3 +36,68 @@ jobs:
 
       - name: Build del frontend
         run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Instalar dependencias del backend
+        working-directory: server
+        run: npm ci
+
+      - name: Smoke test del backend
+        working-directory: server
+        run: npm run test:smoke
+
+      - name: Docker build del backend
+        working-directory: server
+        run: docker build -t turtune-api .
+
+  android:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: 'true'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build del frontend
+        run: npm run build
+
+      - name: Sync de Capacitor
+        run: npx cap sync android
+
+      - name: Build debug de Android
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug

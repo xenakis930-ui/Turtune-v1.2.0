@@ -24,6 +24,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Verificar yt-dlp versionado
+        run: npm run ytdlp:verify
+
       - name: Tests del núcleo
         run: npm test
 

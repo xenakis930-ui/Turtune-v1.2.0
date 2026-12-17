@@ -158,8 +158,19 @@ Solo si prefieres no usar las cookies del navegador. Requiere configuración ún
 
 ```powershell
 npm.cmd run selftest -- "nuvole bianche"   # búsqueda + resolución (≈3 s)
-npm.cmd test                                # 13 tests (8 núcleo + 5 YouTube Data API)
+npm.cmd run test:all                        # 13 tests del núcleo + 11 de store/engine
 ```
+
+### Mantener `yt-dlp` al día
+
+El binario está versionado y verificado; la versión y el SHA256 viven en `tools/yt-dlp.version.json`.
+
+```powershell
+npm.cmd run ytdlp:verify   # comprueba versión y SHA256 del binario actual
+npm.cmd run ytdlp:update   # descarga la última release, valida SHA2-256SUMS y reemplaza el binario
+```
+
+`ytdlp:update` se ejecuta **manualmente** antes de publicar (nunca en runtime). CI y Release corren `ytdlp:verify`, y hay un workflow semanal (`yt-dlp smoke`) que busca y resuelve un stream para detectar cambios de YouTube. El backend Docker usa la misma versión fijada con checksum.
 
 ## Atajos de teclado
 
@@ -195,7 +206,7 @@ npm.cmd test                                # 13 tests (8 núcleo + 5 YouTube Da
 
 | Síntoma | Causa y arreglo |
 | --- | --- |
-| 403 / stream caducado | El proxy re-resuelve solo (1 reintento). Si persiste, actualiza `tools/yt-dlp.exe` desde <https://github.com/yt-dlp/yt-dlp/releases> o define `OCTAVE_YTDLP`. |
+| 403 / stream caducado | El proxy re-resuelve solo (1 reintento). Si persiste, corre `npm.cmd run ytdlp:update` (valida el checksum oficial) o define `OCTAVE_YTDLP`. |
 | "superó el timeout de 4000 ms" | Red/VPN/firewall. Reintenta o ajusta `RESOLVE_TIMEOUT_MS` en `resolver.js`. |
 | La playlist no importa | Debe ser **pública** y la URL debe contener `list=`. Privadas/mixes de artista: no soportadas por yt-dlp en flat mode. |
 | Sin audio pero hay portadas | Reinicia la app (el puerto del proxy cambia en cada arranque). DevTools en dev: `Ctrl+Shift+I`. |

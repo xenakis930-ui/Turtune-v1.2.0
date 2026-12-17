@@ -15,6 +15,8 @@
     "preview": "vite preview",
     "start": "cross-env NODE_ENV=production electron .",
     "selftest": "node electron/core/selftest.js",
+    "ytdlp:verify": "node scripts/verify-ytdlp.mjs",
+    "ytdlp:update": "node scripts/update-ytdlp.mjs",
     "dist": "vite build && electron-builder --win nsis",
     "pack": "vite build && electron-builder --dir"
   },
