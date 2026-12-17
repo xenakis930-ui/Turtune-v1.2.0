@@ -7,12 +7,12 @@ import TrackCard from './TrackCard'
 
 const GENRES = [
   { label: 'Pop', query: 'top pop hits 2026' },
-  { label: 'ReggaetÃ³n', query: 'reggaeton hits 2026' },
+  { label: 'Reggaetón', query: 'reggaeton hits 2026' },
   { label: 'Hip-hop', query: 'hip hop top hits' },
   { label: 'Trap latino', query: 'trap latino hits' },
-  { label: 'ElectrÃ³nica', query: 'electronic dance hits' },
+  { label: 'Electrónica', query: 'electronic dance hits' },
   { label: 'Rock', query: 'rock hits 2026' },
-  { label: 'Baladas', query: 'baladas romÃ¡nticas' },
+  { label: 'Baladas', query: 'baladas románticas' },
   { label: 'Corridos', query: 'corridos tumbados hits' },
   { label: 'K-Pop', query: 'k-pop top hits' },
   { label: 'Indie', query: 'indie alternative hits' },
@@ -55,7 +55,7 @@ export default function DiscoverView() {
   const [genreTracks, setGenreTracks] = useState([])
   const [loadingGenre, setLoadingGenre] = useState(false)
 
-  // Tendencias: bÃºsqueda de hits actuales
+  // Tendencias: búsqueda de hits actuales
   useEffect(() => {
     let cancelled = false
     setLoadingTrending(true)
@@ -80,7 +80,7 @@ export default function DiscoverView() {
     )].slice(0, 4)
 
     if (artists.length === 0) {
-      // Sin historial: mostrar algo genÃ©rico
+      // Sin historial: mostrar algo genérico
       searchBackend('discover new music 2026')
         .then((res) => { if (!cancelled) setForYou(res?.items ?? []) })
         .catch(() => { if (!cancelled) setForYou([]) })
@@ -136,13 +136,13 @@ export default function DiscoverView() {
             Descubrir<span className="text-[#15d3a2]">.</span>
           </h1>
           <p className="text-[12px] text-[#8ca0af]">
-            MÃºsica nueva basada en lo que escuchas
+            Música nueva basada en lo que escuchas
           </p>
         </div>
       </div>
 
-      {/* GÃ©neros */}
-      <section aria-label="GÃ©neros" className="mt-6">
+      {/* Géneros */}
+      <section aria-label="Géneros" className="mt-6">
         <div className="scroll-area -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
           {GENRES.map((g) => (
             <button
@@ -161,7 +161,7 @@ export default function DiscoverView() {
         </div>
       </section>
 
-      {/* Resultado de gÃ©nero */}
+      {/* Resultado de género */}
       {activeGenre && (
         <Section title={activeGenre.label} icon={Music2} loading={loadingGenre}>
           {genreTracks.length === 0 && !loadingGenre ? (

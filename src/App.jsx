@@ -72,7 +72,7 @@ export default function App() {
 //     })
 //     off.push(() => { try { unsubEq() } catch { /* noop */ } })
 
-    // Temporizador de sueÃ±o
+    // Temporizador de sueño
     applySleepTimer(usePlayerStore.getState().sleepTimer)
     const unsubSleep = usePlayerStore.subscribe((state) => applySleepTimer(state.sleepTimer))
     off.push(() => { try { unsubSleep() } catch { /* noop */ } })

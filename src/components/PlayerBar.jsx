@@ -243,7 +243,7 @@ export default function PlayerBar() {
             setSleepTimer(opts[(idx + 1) % opts.length])
           }}
           aria-label={sleepTimer ? 'Temporizador: ' + sleepTimer + ' min' : 'Temporizador desactivado'}
-          title={sleepTimer ? 'Dormir en ' + sleepTimer + ' min' : 'Temporizador de sueÃ±o'}
+          title={sleepTimer ? 'Dormir en ' + sleepTimer + ' min' : 'Temporizador de sueño'}
           className={'rounded-md p-2 transition ' + (sleepTimer ? 'text-[#15d3a2] bg-[#15d3a2]/10' : 'text-[#8ca0af] hover:bg-white/5 hover:text-white')}
         >
           <Clock size={19} />

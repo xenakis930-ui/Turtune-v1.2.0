@@ -30,7 +30,7 @@ function sendUpdateStatus(type, payload) {
   }
 }
 
-/** Bandeja del sistema: minimizar a tray + controles r�pidos. */
+/** Bandeja del sistema: minimizar a tray + controles rápidos. */
 function createTray() {
   if (tray) return
   const iconPath = path.join(__dirname, '..', 'build', 'icon.png')
@@ -41,7 +41,7 @@ function createTray() {
     icon = nativeImage.createEmpty()
   }
   tray = new Tray(icon)
-  tray.setToolTip('Turtune � audio-only')
+  tray.setToolTip('Turtune — audio-only')
 
   const showWindow = () => {
     if (!mainWindow) return
@@ -69,7 +69,7 @@ function destroyTray() {
   if (tray) { tray.destroy(); tray = null }
 }
 
-/** Comprobaci�n silenciosa al arrancar (solo empaquetado; en dev no molesta). */
+/** Comprobación silenciosa al arrancar (solo empaquetado; en dev no molesta). */
 function setupAutoUpdater() {
   if (isDev) return
   try {
@@ -90,13 +90,13 @@ function setupAutoUpdater() {
 
 function friendlyError(err) {
   if (err?.code === 'EQUOTA') {
-    return 'Cuota diaria de YouTube API agotada (10.000 unidades/d�a). Int�ntalo ma�ana o usa otra cuenta de Cloud.'
+    return 'Cuota diaria de YouTube API agotada (10.000 unidades/día). Inténtalo mañana o usa otra cuenta de Cloud.'
   }
   if (err?.code === 'ETOLTIMEOUT' || err?.code === 'ERESOLVE_TIMEOUT') {
-    return 'Tard� demasiado en responder (timeout 4s). Int�ntalo de nuevo.'
+    return 'Tardó demasiado en responder (timeout 4s). Inténtalo de nuevo.'
   }
   if (err?.code === 'EYTDLP') {
-    return 'yt-dlp no pudo procesar la petici�n. Revisa tu conexi�n o actualiza yt-dlp.'
+    return 'yt-dlp no pudo procesar la petición. Revisa tu conexión o actualiza yt-dlp.'
   }
   return String(err?.message ?? err).slice(0, 300)
 }
@@ -233,18 +233,7 @@ function registerIpc() {
     }
   })
 
-  // Utilitario/diagn�stico: devuelve la URL cruda (la UI usa el proxy, no esto).
-  ipcMain.handle('stream:resolve', async (_event, videoId) => {
-    try {
-      const url = await resolveAudioUrl(String(videoId ?? ''))
-      return { ok: true, url }
-    } catch (err) {
-      console.error('[turtune:resolve]', err)
-      return { ok: false, error: friendlyError(err) }
-    }
-  })
-
-  // Importa una playlist p�blica de YouTube (metadatos; audio se resuelve al reproducir).
+  // Importa una playlist pública de YouTube (metadatos; audio se resuelve al reproducir).
   ipcMain.handle('playlist:import', async (_event, url) => {
     try {
       const { title, items } = await importPlaylist(url)
@@ -255,10 +244,10 @@ function registerIpc() {
     }
   })
 
-  // ---------- Cuenta de YouTube (OAuth o sesi�n del navegador) ----------
+  // ---------- Cuenta de YouTube (OAuth o sesión del navegador) ----------
   ipcMain.handle('account:status', () => ({ ...google.status(), ...browserSession.status() }))
 
-  // Detecci�n de sesi�n: un clic, sin proyectos de Google Cloud
+  // Detección de sesión: un clic, sin proyectos de Google Cloud
   ipcMain.handle('account:detect-browser', async () => {
     try {
       return await browserSession.detect()
@@ -314,7 +303,7 @@ function registerIpc() {
   ipcMain.handle('account:playlist-tracks', async (_event, payload) => {
     try {
       const playlistId = String(payload?.playlistId ?? '')
-      if (!/^[A-Za-z0-9_-]{6,}$/.test(playlistId)) throw new Error('playlistId inv�lido')
+      if (!/^[A-Za-z0-9_-]{6,}$/.test(playlistId)) throw new Error('playlistId inválido')
       const max = Math.min(Number(payload?.max) || 200, 200)
       const token = await google.getAccessToken()
       const tracks = await youtube.getPlaylistTracks(token, playlistId, { maxItems: max })
@@ -325,13 +314,13 @@ function registerIpc() {
     }
   })
 
-  // Calienta la cach� del resolver para la pista siguiente (audio-only, sin bytes).
+  // Calienta la caché del resolver para la pista siguiente (audio-only, sin bytes).
   ipcMain.handle('stream:prefetch', async (_event, videoId) => {
     try {
       await resolveAudioUrl(String(videoId ?? ''))
       return { ok: true }
     } catch (err) {
-      // Prefetch oportunista: nunca debe romper la reproducci�n actual.
+      // Prefetch oportunista: nunca debe romper la reproducción actual.
       console.warn('[turtune:prefetch]', err?.message ?? err)
       return { ok: false }
     }
@@ -340,7 +329,7 @@ function registerIpc() {
   ipcMain.handle('server:info', () => ({ port: getPort() }))
   ipcMain.handle('app:version', () => app.getVersion())
 
-  // ---------- Actualizaciones autom�ticas (GitHub Releases) ----------
+  // ---------- Actualizaciones automáticas (GitHub Releases) ----------
   ipcMain.handle('update:check', async () => {
     try {
       const result = await autoUpdater.checkForUpdates()
@@ -401,8 +390,8 @@ function registerIpc() {
   })
 }
 
-// Instancia �nica: si Turtune ya est� abierto, traerlo al frente en vez de
-// abrir una segunda copia (evita contienda de la cach� de Chromium).
+// Instancia única: si Turtune ya está abierto, traerlo al frente en vez de
+// abrir una segunda copia (evita contienda de la caché de Chromium).
 const gotLock = app.requestSingleInstanceLock()
 if (!gotLock) {
   app.quit()
@@ -436,7 +425,7 @@ if (!gotLock) {
 
   app.on('window-all-closed', () => {
     // Con bandeja del sistema, la app sigue viva en tray; solo se cierra si el
-    // usuario eligi� "Salir" (app.isQuitting = true).
+    // usuario eligió "Salir" (app.isQuitting = true).
     if (app.isQuitting) {
       destroyTray()
       stopProxy()

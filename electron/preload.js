@@ -11,9 +11,6 @@ contextBridge.exposeInMainWorld('turtune', {
   /** Busca tracks: Promise<{ok:true, items:Track[]} | {ok:false, error:string}> */
   search: (query) => ipcRenderer.invoke('search:tracks', query),
 
-  /** Resuelve URL cruda de audio (debug; la UI reproduce vía proxy local). */
-  resolveStream: (videoId) => ipcRenderer.invoke('stream:resolve', videoId),
-
   /** Calienta la caché del resolver para la siguiente pista (best effort). */
   prefetch: (videoId) => ipcRenderer.invoke('stream:prefetch', videoId),
 

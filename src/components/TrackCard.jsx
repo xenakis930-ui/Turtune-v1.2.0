@@ -81,8 +81,8 @@ export default function TrackCard({ track, context }) {
                 <button
                   type="button"
                   onClick={() => setShowPlaylists((v) => !v)}
-                  aria-label="AÃ±adir a playlist"
-                  title="AÃ±adir a playlist"
+                  aria-label="Añadir a playlist"
+                  title="Añadir a playlist"
                   className="rounded-full bg-black/55 p-1.5 text-white/85 backdrop-blur-sm transition hover:scale-110 hover:text-white"
                 >
                   <Plus size={16} />
@@ -96,7 +96,7 @@ export default function TrackCard({ track, context }) {
                         onClick={() => {
                           addTrackToPlaylist(pl.id, track)
                           setShowPlaylists(false)
-                          pushToast('success', 'AÃ±adido a ' + pl.title)
+                          pushToast('success', 'Añadido a ' + pl.title)
                         }}
                         className="block w-full rounded-md px-3 py-1.5 text-left text-[11px] font-semibold text-[#8ca0af] transition hover:bg-white/5 hover:text-white"
                       >

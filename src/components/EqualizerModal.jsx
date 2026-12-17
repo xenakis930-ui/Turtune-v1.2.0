@@ -6,8 +6,8 @@ import { EQ_PRESETS, EQ_BAND_LABELS } from '../audio/equalizer'
 const PRESET_NAMES = ['flat', 'rock', 'pop', 'jazz', 'classical', 'bass', 'vocal', 'electronic', 'acoustic', 'loudness']
 const PRESET_LABELS = {
   flat: 'Plano', rock: 'Rock', pop: 'Pop', jazz: 'Jazz',
-  classical: 'ClÃ¡sica', bass: 'Bajos', vocal: 'Vocal', electronic: 'ElectrÃ³nica',
-  acoustic: 'AcÃºstica', loudness: 'Loudness',
+  classical: 'Clásica', bass: 'Bajos', vocal: 'Vocal', electronic: 'Electrónica',
+  acoustic: 'Acústica', loudness: 'Loudness',
 }
 
 export default function EqualizerModal() {

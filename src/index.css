@@ -474,7 +474,7 @@ body {
 
 
 /* ============================================================
-   MEJORAS CSS MAXIMAS â€” capa adicional de pulido visual
+   MEJORAS CSS MAXIMAS — capa adicional de pulido visual
    ============================================================ */
 
 /* ---------- Variables CSS globales para theming ---------- */
@@ -505,7 +505,7 @@ body {
   --transition-slow: 0.35s ease;
 }
 
-/* ---------- TipografÃ­a mejorada ---------- */
+/* ---------- Tipografía mejorada ---------- */
 body {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   text-rendering: optimizeLegibility;
@@ -562,7 +562,7 @@ button:disabled {
   transition: 0s;
 }
 
-/* ---------- Cards con elevaciÃ³n y hover refinado ---------- */
+/* ---------- Cards con elevación y hover refinado ---------- */
 .card {
   background: var(--color-elevated);
   border: 1px solid var(--color-border);
@@ -579,7 +579,7 @@ button:disabled {
   transform: translateY(0);
 }
 
-/* ---------- ImÃ¡genes con blur-up (lazy loading) ---------- */
+/* ---------- Imágenes con blur-up (lazy loading) ---------- */
 .img-blur-up {
   filter: blur(8px);
   transition: filter 0.4s ease;
@@ -601,7 +601,7 @@ button:disabled {
   100% { background-position: -200% 0; }
 }
 
-/* ---------- Empty states mÃ¡s atractivos ---------- */
+/* ---------- Empty states más atractivos ---------- */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -745,7 +745,7 @@ button:disabled {
   100% { background-position: 0% 50%; }
 }
 
-/* ---------- Indicador de reproducciÃ³n (barra animada) ---------- */
+/* ---------- Indicador de reproducción (barra animada) ---------- */
 .now-playing-bar {
   display: flex;
   align-items: flex-end;
@@ -887,7 +887,7 @@ button:disabled {
   pointer-events: none;
 }
 
-/* ---------- AnimaciÃ³n de corazÃ³n (me gusta) ---------- */
+/* ---------- Animación de corazón (me gusta) ---------- */
 @keyframes heartPop {
   0% { transform: scale(1); }
   25% { transform: scale(1.3); }
@@ -899,7 +899,7 @@ button:disabled {
   animation: heartPop 0.4s ease;
 }
 
-/* ---------- AnimaciÃ³n de aÃ±adir a cola ---------- */
+/* ---------- Animación de añadir a cola ---------- */
 @keyframes slideInRight {
   0% { opacity: 0; transform: translateX(20px); }
   100% { opacity: 1; transform: translateX(0); }
@@ -935,7 +935,7 @@ button:disabled {
   100% { opacity: 1; transform: translateX(0); }
 }
 
-/* ---------- Mejora de los botones de reproducciÃ³n ---------- */
+/* ---------- Mejora de los botones de reproducción ---------- */
 .play-button {
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
@@ -984,7 +984,7 @@ button:disabled {
   transform: scale(0.95);
 }
 
-/* ---------- Mejora de la navegaciÃ³n ---------- */
+/* ---------- Mejora de la navegación ---------- */
 .nav-item {
   transition: background-color var(--transition-fast), color var(--transition-fast),
     transform var(--transition-fast);
@@ -1146,7 +1146,7 @@ button:disabled {
   line-height: 1.6;
 }
 
-/* ---------- Mejora de la tipografÃ­a ---------- */
+/* ---------- Mejora de la tipografía ---------- */
 .text-hero {
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 900;
@@ -1211,7 +1211,7 @@ button:disabled {
   .grid-cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
 }
 
-/* ---------- Mejora de las transiciones de pÃ¡gina ---------- */
+/* ---------- Mejora de las transiciones de página ---------- */
 .page-transition {
   animation: pageTransition 0.3s ease both;
 }
@@ -1226,7 +1226,7 @@ button:disabled {
   /* Placeholder para tema claro futuro */
 }
 
-/* ---------- Mejora de la impresiÃ³n ---------- */
+/* ---------- Mejora de la impresión ---------- */
 @media print {
   body { background: #fff; color: #000; }
   .no-print { display: none !important; }

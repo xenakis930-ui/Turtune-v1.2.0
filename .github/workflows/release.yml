@@ -27,6 +27,9 @@ jobs:
       - name: Tests del núcleo
         run: npm test
 
+      - name: Tests del store
+        run: npm run test:store
+
       - name: Build del frontend
         run: npm run build
 

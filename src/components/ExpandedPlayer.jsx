@@ -6,7 +6,7 @@ import { usePlayerStore, PLAYBACK } from '../store/usePlayerStore'
 import { togglePlay, next, previous, seekTo, setVolume, toggleMute } from '../audio/engine'
 import { formatTime } from '../lib/format'
 
-/** Vista expandida del reproductor â€” modal full-screen con carÃ¡tula gigante. */
+/** Vista expandida del reproductor — modal full-screen con carátula gigante. */
 export default function ExpandedPlayer() {
   const open = usePlayerStore((s) => s.expandedPlayer)
   const setExpandedPlayer = usePlayerStore((s) => s.setExpandedPlayer)
@@ -58,11 +58,11 @@ export default function ExpandedPlayer() {
 
       {/* Contenido principal: 2 columnas en desktop */}
       <div className="flex flex-1 flex-col overflow-hidden lg:flex-row lg:items-center lg:justify-center lg:gap-12 lg:px-12">
-        {/* Columna izquierda: carÃ¡tula + info + controles */}
+        {/* Columna izquierda: carátula + info + controles */}
         <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-4">
           <Thumb
             src={current.thumbnail}
-            alt={`CarÃ¡tula de ${current.title}`}
+            alt={`Carátula de ${current.title}`}
             className="h-56 w-56 rounded-2xl shadow-card sm:h-72 sm:w-72"
             iconSize={72}
           />
@@ -83,12 +83,12 @@ export default function ExpandedPlayer() {
               step={1}
               value={Math.min(currentTime, effectiveDuration || currentTime)}
               onChange={(e) => seekTo(Number(e.target.value))}
-              aria-label="Buscar en la canciÃ³n"
+              aria-label="Buscar en la canción"
               className="oct-range flex-1"
               style={{ '--fill': `${pct}%`, '--buffer': `${pct}%` }}
               disabled={!current}
             />
-            <span className="w-10">{effectiveDuration > 0 ? formatTime(effectiveDuration) : 'â€“:â€“'}</span>
+            <span className="w-10">{effectiveDuration > 0 ? formatTime(effectiveDuration) : '–:–'}</span>
           </div>
 
           {/* Controles */}
@@ -191,7 +191,7 @@ export default function ExpandedPlayer() {
       {queue.length > 1 && (
         <div className="border-t border-white/5 px-6 py-4">
           <p className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8ca0af]">
-            <ListMusic size={14} /> A continuaciÃ³n
+            <ListMusic size={14} /> A continuación
           </p>
           <div className="scroll-area flex gap-3 overflow-x-auto pb-1">
             {queue.slice(index + 1, index + 6).map((t, i) => (
